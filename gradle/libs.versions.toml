@@ -2,7 +2,7 @@
 # libraries
 kotlin = "2.5.0"
 # plugins
-sollecitom-gradle-plugins = "1.0.57"
+sollecitom-gradle-plugins = "1.0.58"
 palantir-git-plugin = "5.2.0"
 
 [libraries]
