@@ -1,11 +1,19 @@
 [versions]
 # libraries
+avro = "1.12.2"
+json-skema = "0.33.0"
+junit = "6.1.3"
 kotlin = "2.5.0"
 # plugins
-sollecitom-gradle-plugins = "1.0.58"
+sollecitom-gradle-plugins = "1.0.59"
 palantir-git-plugin = "5.2.0"
 
 [libraries]
+avro = { module = "org.apache.avro:avro", version.ref = "avro" }
+json-skema = { module = "com.github.erosb:json-sKema", version.ref = "json-skema" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 sollecitom-gradle-plugins-base = { module = "sollecitom.gradle-plugins:base", version.ref = "sollecitom-gradle-plugins" }
 sollecitom-gradle-plugins-kotlin-jvm = { module = "sollecitom.gradle-plugins:kotlin-jvm", version.ref = "sollecitom-gradle-plugins" }
 
