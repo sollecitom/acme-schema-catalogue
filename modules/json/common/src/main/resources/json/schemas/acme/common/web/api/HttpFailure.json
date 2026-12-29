@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Why an HTTP request failed, as an application/problem+json body (RFC 9457): type is the code (what to do), reason the stable name (why), effect whether anything changed, and the remaining members the reason's facts. One schema per reason, each closed to exactly its facts.",
+  "description": "Why an HTTP request failed, as an application/problem+json body (RFC 9457): type is the code (what to do), reason the stable name (why), effect whether anything changed, and the remaining members the reason's facts. One schema per reason an Acme service sends, each closed to exactly its facts, so a service's own tests check what it sends strictly. Clients don't validate failures against this schema: they read them with the lenient reader, which keeps a code, reason or fact it doesn't know, and reads whether anything changed from effect only.",
   "type": "object",
   "oneOf": [
     {

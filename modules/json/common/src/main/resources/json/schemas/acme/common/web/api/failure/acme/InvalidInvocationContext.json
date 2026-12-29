@@ -1,38 +1,115 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "The invocation context the request carries is missing parts, repeated or invalid.",
+  "description": "The invocation context is invalid. Read from a header (source header), the header named header-name must appear at most maximum-occurrences times, as the encoding of a JSON object valid against content-schema; built by the gateway (source gateway), the gateway refused the request's credentials or gateway headers.",
   "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "type",
-    "reason",
-    "status",
-    "effect"
-  ],
-  "properties": {
-    "type": {
-      "type": "string",
-      "enum": [
-        "/problems/refused"
-      ]
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "reason",
+        "status",
+        "effect",
+        "source",
+        "header-name",
+        "maximum-occurrences",
+        "encoding",
+        "content-schema"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "/problems/refused"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "acme.invalid-invocation-context"
+          ]
+        },
+        "status": {
+          "type": "integer",
+          "enum": [
+            400
+          ]
+        },
+        "effect": {
+          "type": "string",
+          "enum": [
+            "not-applied"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "header"
+          ]
+        },
+        "header-name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maximum-occurrences": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "encoding": {
+          "type": "string",
+          "enum": [
+            "base64url"
+          ]
+        },
+        "content-schema": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     },
-    "reason": {
-      "type": "string",
-      "enum": [
-        "acme.invalid-invocation-context"
-      ]
-    },
-    "status": {
-      "type": "integer",
-      "enum": [
-        400
-      ]
-    },
-    "effect": {
-      "type": "string",
-      "enum": [
-        "not-applied"
-      ]
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "reason",
+        "status",
+        "effect",
+        "source"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "/problems/refused"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "acme.invalid-invocation-context"
+          ]
+        },
+        "status": {
+          "type": "integer",
+          "enum": [
+            400
+          ]
+        },
+        "effect": {
+          "type": "string",
+          "enum": [
+            "not-applied"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "gateway"
+          ]
+        }
+      }
     }
-  }
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "The request body is over the service's size limit, as sent or once decompressed.",
+  "description": "The request body is over the service's size limit, measured on the body as sent or once decompressed, as measured says.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -8,7 +8,8 @@
     "reason",
     "status",
     "effect",
-    "maximum-size-in-bytes"
+    "maximum-size-in-bytes",
+    "measured"
   ],
   "properties": {
     "type": {
@@ -38,6 +39,13 @@
     "maximum-size-in-bytes": {
       "type": "integer",
       "minimum": 1
+    },
+    "measured": {
+      "type": "string",
+      "enum": [
+        "as-sent",
+        "decompressed"
+      ]
     }
   }
 }
