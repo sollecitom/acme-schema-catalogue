@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The server failed while handling the request, which may have applied.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "reason",
+    "status",
+    "effect"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "/problems/failed"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "http.server-failed"
+      ]
+    },
+    "status": {
+      "type": "integer",
+      "enum": [
+        500
+      ]
+    },
+    "effect": {
+      "type": "string",
+      "enum": [
+        "may-have-applied"
+      ]
+    }
+  }
+}

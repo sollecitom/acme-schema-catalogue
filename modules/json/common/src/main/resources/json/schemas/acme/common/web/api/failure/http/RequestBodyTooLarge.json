@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The request body is over the service's size limit, as sent or once decompressed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "reason",
+    "status",
+    "effect",
+    "maximum-size-in-bytes"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "/problems/refused"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "http.request-body-too-large"
+      ]
+    },
+    "status": {
+      "type": "integer",
+      "enum": [
+        413
+      ]
+    },
+    "effect": {
+      "type": "string",
+      "enum": [
+        "not-applied"
+      ]
+    },
+    "maximum-size-in-bytes": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

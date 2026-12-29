@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The operation requires an unauthenticated access.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "reason",
+    "status",
+    "effect"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "/problems/refused"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "acme.unauthenticated-access-required"
+      ]
+    },
+    "status": {
+      "type": "integer",
+      "enum": [
+        422
+      ]
+    },
+    "effect": {
+      "type": "string",
+      "enum": [
+        "not-applied"
+      ]
+    }
+  }
+}

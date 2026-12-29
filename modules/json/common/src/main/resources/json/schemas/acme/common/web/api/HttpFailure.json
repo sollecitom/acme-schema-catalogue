@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Why an HTTP request failed, as an application/problem+json body (RFC 9457): type is the code (what to do), reason the stable name (why), effect whether anything changed, and the remaining members the reason's facts. One schema per reason, each closed to exactly its facts.",
+  "type": "object",
+  "oneOf": [
+    {
+      "$ref": "/json/schemas/acme/common/web/api/failure/http/RequestBodyTooLarge.json"
+    },
+    {
+      "$ref": "/json/schemas/acme/common/web/api/failure/http/RequestBodyUnreadable.json"
+    },
+    {
+      "$ref": "/json/schemas/acme/common/web/api/failure/http/RequestBodyTimedOut.json"
+    },
+    {
+      "$ref": "/json/schemas/acme/common/web/api/failure/http/RequestBodyNotGzip.json"
+    },
+    {
+      "$ref": "/json/schemas/acme/common/web/api/failure/http/InvalidRequest.json"
+    },
+    {
+      "$ref": "/json/schemas/acme/common/web/api/failure/http/UnsupportedMediaType.json"
+    },
+    {
+      "$ref": "/json/schemas/acme/common/web/api/failure/http/ServerFailed.json"
+    },
+    {
+      "$ref": "/json/schemas/acme/common/web/api/failure/acme/InvalidInvocationContext.json"
+    },
+    {
+      "$ref": "/json/schemas/acme/common/web/api/failure/acme/AuthenticatedAccessRequired.json"
+    },
+    {
+      "$ref": "/json/schemas/acme/common/web/api/failure/acme/UnauthenticatedAccessRequired.json"
+    },
+    {
+      "$ref": "/json/schemas/acme/common/web/api/failure/acme/CustomerRequired.json"
+    }
+  ]
+}

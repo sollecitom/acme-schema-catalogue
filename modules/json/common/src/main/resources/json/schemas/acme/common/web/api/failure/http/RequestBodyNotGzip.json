@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The request body is marked as gzip but isn't one well-formed gzip member.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "reason",
+    "status",
+    "effect"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "/problems/refused"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "http.request-body-not-gzip"
+      ]
+    },
+    "status": {
+      "type": "integer",
+      "enum": [
+        400
+      ]
+    },
+    "effect": {
+      "type": "string",
+      "enum": [
+        "not-applied"
+      ]
+    }
+  }
+}

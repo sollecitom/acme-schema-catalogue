@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The operation requires a customer to scope it to.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "reason",
+    "status",
+    "effect"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "/problems/refused"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "acme.customer-required"
+      ]
+    },
+    "status": {
+      "type": "integer",
+      "enum": [
+        403
+      ]
+    },
+    "effect": {
+      "type": "string",
+      "enum": [
+        "not-applied"
+      ]
+    }
+  }
+}

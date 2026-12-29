@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A part of the request is missing or invalid; each failure names the part by the request's own lens metadata, never by what it held.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "reason",
+    "status",
+    "effect",
+    "failures"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "/problems/refused"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "http.invalid-request"
+      ]
+    },
+    "status": {
+      "type": "integer",
+      "enum": [
+        400
+      ]
+    },
+    "effect": {
+      "type": "string",
+      "enum": [
+        "not-applied"
+      ]
+    },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "location",
+          "name",
+          "expected",
+          "problem"
+        ],
+        "properties": {
+          "location": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "problem": {
+            "type": "string",
+            "enum": [
+              "missing",
+              "invalid"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
