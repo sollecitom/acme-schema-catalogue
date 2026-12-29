@@ -6,7 +6,6 @@ junit = "6.1.3"
 kotlin = "2.5.0"
 # plugins
 sollecitom-gradle-plugins = "1.0.62"
-palantir-git-plugin = "5.2.0"
 
 [libraries]
 avro = { module = "org.apache.avro:avro", version.ref = "avro" }
@@ -18,7 +17,6 @@ sollecitom-gradle-plugins-base = { module = "sollecitom.gradle-plugins:base", ve
 sollecitom-gradle-plugins-kotlin-jvm = { module = "sollecitom.gradle-plugins:kotlin-jvm", version.ref = "sollecitom-gradle-plugins" }
 
 [plugins]
-com-palantir-git-version = { id = "com.palantir.git-version", version.ref = "palantir-git-plugin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 sollecitom-aggregate-test-metrics-conventions = { id = "sollecitom.aggregate-test-metrics-conventions", version.ref = "sollecitom-gradle-plugins" }
 sollecitom-dependency-update-conventions = { id = "sollecitom.dependency-update-conventions", version.ref = "sollecitom-gradle-plugins" }
