@@ -4,7 +4,7 @@ Reusable Avro and JSON schema definitions for the "Acme" organization, published
 
 ## Requirements
 
-1. Java 25 (neither below nor above).
+1. The JDK version in `gradle/gradle-daemon-jvm.properties` (neither below nor above): Gradle runs on it, and the build compiles and tests on it. The workspace installs it (`just ensure-workspace-requirements`).
 
 ## How to
 
